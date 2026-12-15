@@ -13,8 +13,11 @@ class InMemoryOrderRepository:
 
     def save(self, order: Order) -> None:
         # TODO: сохранить по order.order_id.
-        raise NotImplementedError
+        self._orders[order.order_id] = order
 
     def get(self, order_id: str) -> Order | None:
         # TODO: вернуть заказ или None.
-        raise NotImplementedError
+        if order_id in self._orders:
+            return self._orders[order_id]
+        else:
+            return None
