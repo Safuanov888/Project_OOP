@@ -1,5 +1,6 @@
 """Сервис оркестрации."""
 import asyncio
+import httpx
 from dataclasses import dataclass
 from time import perf_counter
 from typing import Any
@@ -26,7 +27,16 @@ class OrderService:
 
     async def check_sequential(self, order_id: str) -> tuple[list[ProviderResult], float]:
         # TODO: вызвать провайдеры по очереди и измерить время.
-        raise NotImplementedError
+        start = perf_counter()
+        results = []
+        for provider in self._providers:
+            try:
+                data_json = await provider.check(order_id)
+                results.append(ProviderResult(provider.name, data_json))
+            except httpx.HTTPStatusError as exc:
+                results.append(ProviderResult(provider.name, data_json, exc))
+        end = perf_counter()
+        return results, end - start
 
     async def check_concurrent(self, order_id: str) -> tuple[list[ProviderResult], float]:
         # TODO: create_task для каждого провайдера; gather(return_exceptions=True);
