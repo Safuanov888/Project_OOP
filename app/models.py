@@ -9,16 +9,25 @@ class Money:
 
     def __post_init__(self) -> None:
         # TODO: сумма неотрицательная, код валюты непустой.
-        pass
+        object.__setattr__(self, 'currency', self.currency.strip())
+        if self.cents < 0:
+            raise ValueError('Сумма должна быть неотрицательной')
+        if not self.currency:
+            raise ValueError('Валюта не должна быть пустой')
 
     def __add__(self, other: object) -> "Money":
         # TODO: для неподдерживаемого типа вернуть NotImplemented.
         # Для разных валют выбросить ValueError.
-        raise NotImplementedError
+        if not isinstance(other, Money):
+            return NotImplemented
+        if other.currency != self.currency:
+            raise ValueError('Разные валюты')
+
+        return Money(self.cents + other.cents, self.currency)
 
     def __str__(self) -> str:
         # TODO: например, "12.50 EUR".
-        raise NotImplementedError
+        return f'{self.cents} {self.currency}'
 
 
 @dataclass(frozen=True)
@@ -34,18 +43,22 @@ class OrderItem:
 
     def __post_init__(self) -> None:
         # TODO: quantity > 0.
-        pass
+        if self.quantity <= 0:
+            raise ValueError('Количество должно быть положительным')
 
     @property
     def subtotal(self) -> Money:
         # TODO: сложить цену товара quantity раз.
-        raise NotImplementedError
+        return Money(self.product.price.cents * self.quantity, self.product.price.currency)
 
 
 class Order:
     def __init__(self, order_id: str) -> None:
         # TODO: проверить ID; создать внутренний список позиций.
         self._order_id = order_id
+        if not isinstance(self.order_id, str):
+            raise ValueError('ID должен быть строкой')
+
         self._items: list[OrderItem] = []
 
     @property
@@ -55,13 +68,16 @@ class Order:
     @property
     def items(self) -> tuple[OrderItem, ...]:
         # TODO: вернуть неизменяемое представление позиций.
-        raise NotImplementedError
+        return tuple(self._items)
 
     @property
     def total(self) -> Money:
         # TODO: посчитать сумму позиций.
-        raise NotImplementedError
+        s = Money(0)
+        for i in self.items:
+            s.cents += i.subtotal.cents
+        return s
 
     def add_item(self, item: OrderItem) -> None:
         # TODO: добавить позицию.
-        raise NotImplementedError
+        self._items.append(item)
