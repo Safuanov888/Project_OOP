@@ -13,12 +13,14 @@ class StatusProvider(ABC):
 
     async def _get_json(self, order_id: str) -> dict[str, object]:
         # TODO: GET-запрос с order_id, raise_for_status(), response.json().
-        raise NotImplementedError
+        response = await self._client.get(self._endpoint, params={"order_id": order_id})
+        response.raise_for_status()
+        return response.json()
 
     @abstractmethod
     async def check(self, order_id: str) -> dict[str, object]:
         """Получить статус; реализуется конкретным провайдером."""
-        raise NotImplementedError
+        pass
 
 
 class PaymentProvider(StatusProvider):
@@ -27,7 +29,7 @@ class PaymentProvider(StatusProvider):
 
     async def check(self, order_id: str) -> dict[str, object]:
         # TODO: получить данные через _get_json().
-        raise NotImplementedError
+        return await self._get_json(order_id)
 
 
 class DeliveryProvider(StatusProvider):
@@ -36,4 +38,4 @@ class DeliveryProvider(StatusProvider):
 
     async def check(self, order_id: str) -> dict[str, object]:
         # TODO: получить данные через _get_json().
-        raise NotImplementedError
+        return await self._get_json(order_id)
