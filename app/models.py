@@ -47,7 +47,7 @@ class OrderItem:
     def __post_init__(self) -> None:
         # TODO: quantity > 0.
         if type(self.quantity) != int:
-            raise TypeError("Количество должно быть целым")
+            raise TypeError("Количество должно быть целым типом")
         if self.quantity <= 0:
             raise ValueError("Количество должно быть положительным")
 
