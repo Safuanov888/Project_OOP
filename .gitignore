@@ -1,6 +1,10 @@
+# Внутрянка
 Условие.docx
-ARCHITECTURE_TEMPLATE_ex.md
+ARCHITECTURE_TEMPLATE.md
+ARCHITECTURE.md
 README_ex.md
+Full_project.zip
 
+# Окружение
 .venv
 __pycache__
