@@ -1,4 +1,5 @@
 """HTTP-провайдеры статуса."""
+
 from abc import ABC, abstractmethod
 import httpx
 

@@ -1,4 +1,5 @@
 """Точка входа. Запускайте после старта mock_api.py."""
+
 import asyncio
 import json
 import httpx
@@ -26,7 +27,11 @@ async def main() -> None:
         concurrent, concurrent_time = await service.check_concurrent(order.order_id)
         print(f"Sequential: {sequential_time:.2f}s")
         print(f"Concurrent: {concurrent_time:.2f}s")
-        print(json.dumps(service.build_report(order, concurrent), ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                service.build_report(order, concurrent), ensure_ascii=False, indent=2
+            )
+        )
 
         # Демонстрация частичного отказа: оплата отвечает 503, доставка успешна.
         failing_service = OrderService(

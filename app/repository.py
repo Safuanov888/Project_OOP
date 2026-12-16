@@ -1,4 +1,5 @@
 """Простой репозиторий заказа."""
+
 from typing import Protocol
 from .models import Order
 
