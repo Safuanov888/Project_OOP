@@ -44,7 +44,7 @@ class OrderService:
         # сохранить успехи и представить обычные ошибки в ProviderResult.
         # CancelledError не превращайте в обычный результат ошибки.
         start = perf_counter()
-        tasks = []
+        tasks: list[asyncio.Task[dict[str, object]]] = []
         for provider in self._providers:
             tasks.append(asyncio.create_task(provider.check(order_id)))
         results_gather = await asyncio.gather(*tasks, return_exceptions=True)

@@ -9,8 +9,8 @@ class StatusProvider(ABC):
     endpoint: str = "/"
 
     def __init__(self, client: httpx.AsyncClient, endpoint: str | None = None) -> None:
-        self._client = client
-        self._endpoint = endpoint or self.endpoint
+        self._client: httpx.AsyncClient = client
+        self._endpoint: str = endpoint or self.endpoint
 
     async def _get_json(self, order_id: str) -> dict[str, object]:
         # TODO: GET-запрос с order_id, raise_for_status(), response.json().

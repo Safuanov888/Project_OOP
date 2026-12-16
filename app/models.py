@@ -18,7 +18,7 @@ class Money:
         if not self.currency:
             raise ValueError("Валюта не должна быть пустой")
 
-    def __add__(self, other: object) -> "Money":
+    def __add__(self, other: object) -> Money:
         # TODO: для неподдерживаемого типа вернуть NotImplemented.
         # Для разных валют выбросить ValueError.
         if not isinstance(other, Money):
